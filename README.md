@@ -73,6 +73,19 @@ js/dados-demo.js    gerador de dados fictícios com semente fixa
 supabase/           schema, dados de teste e função do dashboard
 ```
 
+## Referências de mercado usadas nos dados de teste
+
+Os dados são fictícios, mas as taxas foram calibradas com números públicos do setor, para que o painel mostre valores plausíveis:
+
+| Indicador | Faixa de mercado | No modo demonstração (30 dias) |
+|---|---|---|
+| Conversão de lead em cliente, escritórios que atendem pessoa física | 5% a 15% ([CallRail](https://www.callrail.com/blog/change-law-firm-increase-lead-conversion-rates)); média geral estimada em 2,6% ([Smokeball](https://www.smokeball.com/blog/turn-your-small-firms-leads-into-new-clients)) | cerca de 8,5% |
+| Custo por lead no Meta Ads, serviços profissionais no Brasil | R$ 30 a R$ 120 ([Inteligência Setorial](https://inteligenciasetorial.com.br/quanto-investir-em-anuncios-para-conseguir-clientes-de-servicos/)) | cerca de R$ 42 |
+| Custo por lead no Google Ads, serviços profissionais no Brasil | R$ 80 a R$ 250 (mesma fonte) | cerca de R$ 112 |
+| Escritórios que responderam a um contato por e-mail (estudo cliente oculto, EUA, 2024) | 33% ([Clio Legal Trends Report](https://www.clio.com/about/press/clios-legal-trends-report-reveals-law-firms-struggle-to-respond-to-client-inquiries/)) | a atendente de IA responde em segundos |
+
+O estudo da Clio mostra por que a atendente de IA importa: a maior parte dos escritórios demora a responder, ou nem responde, a quem os procura. As faixas são de fontes de mercado e variam por área do direito e por cidade. Num escritório real, o próprio painel passaria a mostrar os números verdadeiros.
+
 ## Próximos passos
 
 - Login com Supabase Auth e RLS por escritório.

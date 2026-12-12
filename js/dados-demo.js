@@ -26,9 +26,13 @@ function escolher(r, pesos) {
 
 const PESO_ORIGEM = [['Meta Ads', 0.40], ['Instagram orgânico', 0.25], ['Google Ads', 0.20], ['Indicação', 0.10], ['Site', 0.05]];
 const PESO_AREA = [['Trabalhista', 0.30], ['Previdenciário', 0.25], ['Família', 0.20], ['Consumidor', 0.15], ['Criminal', 0.10]];
-const P_QUALIFICA = { 'Indicação': 0.80, 'Google Ads': 0.62, 'Site': 0.55, 'Meta Ads': 0.46, 'Instagram orgânico': 0.40 };
+// Taxas calibradas para ~8% de conversão lead → contrato, dentro da faixa de 5–15%
+// citada para escritórios que atendem pessoa física (ver README, Referências).
+const P_QUALIFICA = { 'Indicação': 0.70, 'Google Ads': 0.50, 'Site': 0.45, 'Meta Ads': 0.35, 'Instagram orgânico': 0.30 };
 const HONORARIO = { Trabalhista: 2500, Previdenciário: 1800, Família: 3500, Consumidor: 1500, Criminal: 6000 };
-const GASTO_BASE = { 'Meta Ads': 180, 'Google Ads': 120, 'Instagram orgânico': 35 };
+// Gasto diário que leva o custo por lead para as faixas de mercado:
+// Meta R$ 30–120 e Google R$ 80–250 por lead (ver README, Referências).
+const GASTO_BASE = { 'Meta Ads': 220, 'Google Ads': 230, 'Instagram orgânico': 35 };
 
 export function isoDia(d) {
   const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
@@ -51,8 +55,8 @@ export function gerarDadosDemo(hoje = new Date(), dias = 120) {
     for (let i = 0; i < n; i++) {
       const origem = escolher(r(), PESO_ORIGEM);
       const area = escolher(r(), PESO_AREA);
-      const pAgenda = origem === 'Indicação' ? 0.70 : 0.55;
-      const pFecha = origem === 'Indicação' ? 0.62 : 0.45;
+      const pAgenda = origem === 'Indicação' ? 0.65 : 0.50;
+      const pFecha = origem === 'Indicação' ? 0.55 : 0.35;
       const etapa = r() >= P_QUALIFICA[origem] ? 1 : r() >= pAgenda ? 2 : r() >= pFecha ? 3 : 4;
       const rm = r();
 

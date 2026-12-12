@@ -49,10 +49,11 @@ classificado as (
 avanco as (
   -- Probabilidade de passar de cada etapa depende da origem.
   select *,
-    case origem when 'Indicação' then 0.80 when 'Google Ads' then 0.62 when 'Site' then 0.55
-                when 'Meta Ads' then 0.46 else 0.40 end as p_qualifica,
-    case origem when 'Indicação' then 0.70 else 0.55 end as p_agenda,
-    case origem when 'Indicação' then 0.62 else 0.45 end as p_fecha
+    -- Calibrado para ~8% de conversão lead → contrato (faixa de mercado: 5–15%).
+    case origem when 'Indicação' then 0.70 when 'Google Ads' then 0.50 when 'Site' then 0.45
+                when 'Meta Ads' then 0.35 else 0.30 end as p_qualifica,
+    case origem when 'Indicação' then 0.65 else 0.50 end as p_agenda,
+    case origem when 'Indicação' then 0.55 else 0.35 end as p_fecha
   from classificado
 ),
 etapas as (
@@ -93,7 +94,8 @@ select 1, criado_em, origem, area, etapa,
 from etapas;
 
 -- Investimento diário em mídia paga (Indicação e Site não têm custo).
+-- Valores levam o custo por lead às faixas de mercado: Meta R$ 30–120, Google R$ 80–250.
 insert into gastos_midia (escritorio_id, dia, origem, valor)
 select 1, d.dia, o.origem, round((o.base * (0.85 + random() * 0.3))::numeric, 2)
 from (select (current_date - g)::date as dia from generate_series(0, 119) g) d
-cross join (values ('Meta Ads', 180), ('Google Ads', 120), ('Instagram orgânico', 35)) as o(origem, base);
+cross join (values ('Meta Ads', 220), ('Google Ads', 230), ('Instagram orgânico', 35)) as o(origem, base);

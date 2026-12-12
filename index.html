@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funil de leads · Atendente de IA para escritórios de advocacia</title>
+  <meta name="description" content="Dashboard de funil de leads, conversão por origem e desempenho da atendente de IA, com Supabase.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <div>
+        <h1>Funil de leads</h1>
+        <p class="subtitulo">Do primeiro contato com a atendente de IA ao contrato assinado.
+          <span id="fonte" class="selo"></span></p>
+      </div>
+      <form class="filtros" id="filtros" aria-label="Filtros">
+        <label>Período
+          <select name="dias">
+            <option value="7">Últimos 7 dias</option>
+            <option value="30" selected>Últimos 30 dias</option>
+            <option value="60">Últimos 60 dias</option>
+          </select>
+        </label>
+        <label>Origem
+          <select name="origem"><option value="">Todas</option></select>
+        </label>
+        <label>Área do direito
+          <select name="area"><option value="">Todas</option></select>
+        </label>
+      </form>
+    </header>
+
+    <p id="erro" class="erro" hidden></p>
+
+    <section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
+    <p class="kpis-ref" id="kpis-ref"></p>
+
+    <section class="grade">
+      <article class="cartao largo" data-cartao="funil">
+        <header class="cartao__topo">
+          <div>
+            <h2>Funil de conversão</h2>
+            <p class="cartao__sub">Quantos leads chegaram a cada etapa no período</p>
+          </div>
+          <button class="alternar" type="button" aria-pressed="false">Ver tabela</button>
+        </header>
+        <div class="grafico" id="g-funil"></div>
+        <div class="tabela" hidden></div>
+      </article>
+
+      <article class="cartao largo" data-cartao="diario">
+        <header class="cartao__topo">
+          <div>
+            <h2>Leads por dia</h2>
+            <p class="cartao__sub">
+              <span class="legenda"><span class="chave chave--coluna"></span>Leads no dia</span>
+              <span class="legenda"><span class="chave chave--linha"></span>Média dos últimos 7 dias</span>
+            </p>
+          </div>
+          <button class="alternar" type="button" aria-pressed="false">Ver tabela</button>
+        </header>
+        <div class="grafico" id="g-diario"></div>
+        <div class="tabela" hidden></div>
+      </article>
+
+      <article class="cartao" data-cartao="origens">
+        <header class="cartao__topo">
+          <div>
+            <h2>Conversão por origem</h2>
+            <p class="cartao__sub">Leads que viraram contrato · custo por lead embaixo</p>
+          </div>
+          <button class="alternar" type="button" aria-pressed="false">Ver tabela</button>
+        </header>
+        <div class="grafico" id="g-origens"></div>
+        <div class="tabela" hidden></div>
+      </article>
+
+      <article class="cartao" data-cartao="areas">
+        <header class="cartao__topo">
+          <div>
+            <h2>Contratos por área</h2>
+            <p class="cartao__sub">Contratos fechados · honorários embaixo</p>
+          </div>
+          <button class="alternar" type="button" aria-pressed="false">Ver tabela</button>
+        </header>
+        <div class="grafico" id="g-areas"></div>
+        <div class="tabela" hidden></div>
+      </article>
+
+      <article class="cartao largo" data-cartao="motivos">
+        <header class="cartao__topo">
+          <div>
+            <h2>Por que os leads se perderam</h2>
+            <p class="cartao__sub">Motivo registrado no fim da conversa. <strong>Atendente não soube responder</strong>
+              mostra onde ajustar o roteiro da IA.</p>
+          </div>
+          <button class="alternar" type="button" aria-pressed="false">Ver tabela</button>
+        </header>
+        <div class="grafico" id="g-motivos"></div>
+        <div class="tabela" hidden></div>
+      </article>
+    </section>
+
+    <footer class="rodape">
+      Dados fictícios gerados para demonstração. Nenhuma informação real de clientes ou escritórios.
+      · <a href="https://github.com/kellyr5/dashboard-leads-advocacia">Código no GitHub</a>
+    </footer>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
